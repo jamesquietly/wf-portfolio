@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #070d14;
+  --color-ink-2: #0c1621;
+  --color-panel: #0f1c29;
+  --color-line: #1d3142;
+  --color-land: #1f3a3a;
+  --color-accent: #4ade80;
+  --color-muted: #8aa0b2;
+  --color-text: #e6edf3;
+
+  /* Calligraphy scroll palette (left content column) */
+  --color-paper: #f1e6cc;
+  --color-paper-edge: #d9c49a;
+  --color-sumi: #1a1612;
+  --color-sumi-soft: #4a4036;
+  --color-cinnabar: #a8322a;
+  --color-wood: #3b2414;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-brush: 'Ma Shan Zheng', 'EB Garamond', serif;
+  --font-serif: 'EB Garamond', Georgia, serif;
+}
+
+/* Rice-paper surface: warm base, aged vignette and faint fibre grain */
+@utility scroll-paper {
+  color: var(--color-sumi);
+  background-color: var(--color-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 40%, transparent 55%, color-mix(in srgb, var(--color-paper-edge) 55%, transparent) 100%);
+  font-family: var(--font-serif);
+}
+
+/* Brush-stroke rule: thick and inky at the top, tapering and dry at the end */
+.ink-stroke {
+  position: relative;
+}
+.ink-stroke::before {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  left: 0;
+  width: 3px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-sumi) 0%,
+    var(--color-sumi) 55%,
+    color-mix(in srgb, var(--color-sumi) 45%, transparent) 90%,
+    transparent 100%
+  );
+}
+
+
+html {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+main ::selection {
+  background: color-mix(in srgb, var(--color-cinnabar) 25%, transparent);
+}

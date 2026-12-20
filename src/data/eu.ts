@@ -1,0 +1,30 @@
+/** ISO 3166-1 numeric codes (zero-padded, as used by world-atlas) for the 27 EU member states. */
+export const EU_MEMBER_IDS = [
+  '040', // Austria
+  '056', // Belgium
+  '100', // Bulgaria
+  '191', // Croatia
+  '196', // Cyprus
+  '203', // Czechia
+  '208', // Denmark
+  '233', // Estonia
+  '246', // Finland
+  '250', // France
+  '276', // Germany
+  '300', // Greece
+  '348', // Hungary
+  '372', // Ireland
+  '380', // Italy
+  '428', // Latvia
+  '440', // Lithuania
+  '442', // Luxembourg
+  '470', // Malta
+  '528', // Netherlands
+  '616', // Poland
+  '620', // Portugal
+  '642', // Romania
+  '703', // Slovakia
+  '705', // Slovenia
+  '724', // Spain
+  '752', // Sweden
+] as const
